@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  /* Neutral */
+  --background: #fafafa;
+  --foreground: #18181b;
+
+  /* Green — Health, Eco (brand) */
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-800: #166534;
+  --green-900: #14532d;
+  --green-950: #0f2f22;
+
+  /* Orange — Dynamic, Purchase CTA */
+  --orange-50: #fff7ed;
+  --orange-500: #f97316;
+  --orange-600: #ea580c;
+
+  /* Blue — Trust, Info */
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-600: #2563eb;
+
+  /* Shop surface aliases */
+  --shop-bg: #fafafa;
+  --shop-surface: #ffffff;
+  --shop-border: #e4e4e7;
+  --shop-text: #18181b;
+  --shop-muted: #71717a;
+}
+
+.dark {
+  --background: #0F172A;
+  --shop-bg: #0F172A;
+  --shop-surface: #1F2937;
+  --shop-border: #374151;
+  --shop-text: #E5E7EB;
+  --shop-muted: #9CA3AF;
+}
+
+html.dark,
+html.dark body {
+  background-color: #0F172A;
+  color: #E5E7EB;
+}
+html.dark .bg-white { background-color: #1F2937; }
+html.dark .bg-gray-50 { background-color: #0F172A; }
+html.dark .bg-gray-100 { background-color: #1F2937; }
+html.dark .text-gray-900,
+html.dark .text-gray-800 { color: #E5E7EB; }
+html.dark .text-gray-700 { color: #D1D5DB; }
+html.dark .text-gray-600,
+html.dark .text-gray-500,
+html.dark .text-gray-400 { color: #9CA3AF; }
+html.dark .border-gray-200,
+html.dark .border-gray-100 { border-color: #374151; }
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Psychology tokens */
+  --color-green: var(--green-600);
+  --color-orange: var(--orange-500);
+  --color-blue: var(--blue-600);
+
+  /* Extended greens */
+  --color-green-50: var(--green-50);
+  --color-green-100: var(--green-100);
+  --color-green-600: var(--green-600);
+  --color-green-700: var(--green-700);
+  --color-green-800: var(--green-800);
+  --color-green-900: var(--green-900);
+  --color-green-950: var(--green-950);
+
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* ─── Hide scrollbar (toggled on <html> by home page) ─── */
+html.hide-scrollbar {
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

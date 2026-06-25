@@ -1,0 +1,30 @@
+{
+  "name": "shopnongnghiep-outbox-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "postgres",
+    "database.password": "postgres",
+    "database.dbname": "shopnongnghiep",
+    "topic.prefix": "shopnongnghiep",
+    "schema.include.list": "public",
+    "table.include.list": "public.outbox_events",
+    "publication.autocreate.mode": "filtered",
+    "slot.name": "shopnongnghiep_outbox_slot",
+    "tombstones.on.delete": "false",
+    "transforms": "outbox",
+    "transforms.outbox.type": "io.debezium.transforms.outbox.EventRouter",
+    "transforms.outbox.table.field.event.id": "id",
+    "transforms.outbox.table.field.event.key": "aggregate_id",
+    "transforms.outbox.table.field.event.payload": "payload",
+    "transforms.outbox.table.field.event.type": "event_type",
+    "transforms.outbox.route.by.field": "aggregate_type",
+    "transforms.outbox.route.topic.replacement": "shopnongnghiep.${routedByValue}",
+    "transforms.outbox.table.fields.additional.placement": "headers:header,status:header,created_at:header",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false"
+  }
+}
